@@ -60,6 +60,12 @@ Optional inputs choose the files and dependency fields: [Inputs and output](http
 
 How to run the tests, preview the docs and release the action is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Credits
+
+Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture.
+
+Looking for more? See [our other tools](https://miragon.io/tools/).
+
 ## License
 
 [MIT](LICENSE) © Miragon GmbH
