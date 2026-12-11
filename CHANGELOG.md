@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.3](https://github.com/Miragon/pin-npm-dependencies/compare/v1.2.2...v1.2.3) (2026-12-11)
+
+
+### Bug Fixes
+
+* **deps:** patch vite, katex and dompurify in the docs site ([#38](https://github.com/Miragon/pin-npm-dependencies/issues/38)) ([0832e0a](https://github.com/Miragon/pin-npm-dependencies/commit/0832e0a6e1008ca47e72153689df37f083a6f25e))
+
 ## [1.2.2](https://github.com/Miragon/pin-npm-dependencies/compare/v1.2.1...v1.2.2) (2026-09-14)
 
 
