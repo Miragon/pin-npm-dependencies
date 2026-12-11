@@ -60,6 +60,10 @@ Optional inputs choose the files and dependency fields: [Inputs and output](http
 
 How to run the tests, preview the docs and release the action is in [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Sponsor
+
+We keep pin-npm-dependencies open source and maintain it between client projects. If it catches an unpinned dependency in your pull requests, we'd appreciate it if you give it a star on GitHub or [sponsor it](https://github.com/sponsors/Miragon).
+
 ## Credits
 
 Built and maintained by [Miragon](https://miragon.io/), a consultancy for process automation and software architecture.
