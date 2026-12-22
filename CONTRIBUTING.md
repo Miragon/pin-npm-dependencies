@@ -16,6 +16,7 @@ npm run verify
 | `npm test` | Unit tests in `src/` and the guardrail tests in `guardrails/` |
 | `npm run lint` | Code rules, with [Oxlint](https://oxc.rs) |
 | `npm run lint:deadcode` | Unused files, exports and dependencies, with [knip](https://knip.dev) |
+| `npm run lint:boundaries` | Which module may import which, with [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) |
 
 [`test.yml`](.github/workflows/test.yml) runs the unit tests and integration jobs that use the action itself (`uses: ./`) on every push and pull request.
 
@@ -32,6 +33,20 @@ The job `CI gate` succeeds only when every other job in `test.yml` succeeded. Ad
 
 New packages are dev dependencies only, pinned to an exact version and at least 7 days old. [`.npmrc`](.npmrc) enforces the last two.
 
+## Module boundaries
+
+[`.dependency-cruiser.cjs`](.dependency-cruiser.cjs) holds the rules:
+
+- `pin-policy.js`, `pin-report.js` and `action-inputs.js` work on plain values. They import no Node module and no other module of `src/`.
+- `input-error.js` imports no other module of `src/`, and `manifest-locator.js` imports only `input-error.js`.
+- There are no cycles, and production code imports no npm package and no test.
+
+[`guardrails/boundaries-fire.test.js`](guardrails/boundaries-fire.test.js) breaks each rule once. Add an import there when you add a rule.
+
+## Docs that follow the code
+
+[`guardrails/docs-in-sync.test.js`](guardrails/docs-in-sync.test.js) compares the docs with the code. When you change a rule or an input, update [`rules.md`](docs/reference/rules.md), or [`inputs.md`](docs/reference/inputs.md) and `action.yml`, in the same pull request.
+
 ## Repository layout
 
 | Path | What it holds |
@@ -43,7 +58,7 @@ New packages are dev dependencies only, pinned to an exact version and at least 
 | [`src/pin-policy.js`](src/pin-policy.js) | The rules that flag or accept a version value |
 | [`src/pin-check.js`](src/pin-check.js), [`src/pin-report.js`](src/pin-report.js) | Checks each file and prints the annotations, with every value escaped |
 | [`src/input-error.js`](src/input-error.js) | The error for an input the action cannot use |
-| [`guardrails/`](guardrails) | The Oxlint plugin and the tests that prove the rules report |
+| [`guardrails/`](guardrails) | The Oxlint plugin, the tests that prove the rules report and the check that the docs match the code |
 | [`docs/`](docs) | The VitePress docs site |
 
 ## Preview the docs
