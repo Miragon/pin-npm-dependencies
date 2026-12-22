@@ -4,7 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { ManifestLocator, InputError } = require('./manifest-locator.js');
+const { InputError } = require('./input-error.js');
+const { ManifestLocator } = require('./manifest-locator.js');
 
 const canRestrictPermissions = process.platform !== 'win32' && process.getuid?.() !== 0;
 
@@ -52,13 +53,13 @@ describe('ManifestLocator', () => {
 
   it('rejects a missing root-path', () => {
     assert.throws(() => locate({ rootPath: 'missing' }), error =>
-      error instanceof InputError && /^root-path does not exist/.test(error.message));
+      error instanceof InputError && error.message.startsWith('root-path does not exist'));
   });
 
   it('rejects a root-path that is a file', () => {
     writeManifest('package.json');
     assert.throws(() => locate({ rootPath: 'package.json' }), error =>
-      error instanceof InputError && /^root-path must be a directory/.test(error.message));
+      error instanceof InputError && error.message.startsWith('root-path must be a directory'));
   });
 
   it('returns a warning for permission-denied directories and continues', { skip: !canRestrictPermissions }, () => {
