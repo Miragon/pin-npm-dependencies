@@ -70,6 +70,23 @@ describe('PinCheck', () => {
     assert.ok(lines.some(l => l.startsWith('::error file=package.json::Could not parse package.json')));
   });
 
+  for (const content of ['null', '[]', '"text"', '42']) {
+    it(`fails on a package.json that holds ${content} instead of an object`, () => {
+      writePkg('package.json', content);
+      const { lines, exitCode } = run({ workspace });
+      assert.equal(exitCode, 1);
+      assert.ok(lines.includes('::error file=package.json::Could not parse package.json: expected a JSON object'));
+    });
+  }
+
+  it('keeps a version with line breaks inside its one annotation', () => {
+    writePkg('package.json', { dependencies: { foo: '^1.0.0\r\n::error::injected' } });
+    const output = run({ workspace }).lines.join('\n').split(/\r|\n/);
+    assert.deepEqual(output.filter(line => line.startsWith('::')), [
+      '::error file=package.json::foo: "^1.0.0%0D%0A::error::injected" — caret/tilde range; use exact version "1.0.0%0D%0A::error::injected"',
+    ]);
+  });
+
   it('counts unreadable files separately from unpinned versions', () => {
     writePkg('package.json', '{broken json');
     writePkg('app/package.json', { dependencies: { foo: '^1.0.0' } });

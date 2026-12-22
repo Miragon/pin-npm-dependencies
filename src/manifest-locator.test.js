@@ -74,4 +74,18 @@ describe('ManifestLocator', () => {
       fs.chmodSync(locked, 0o755);
     }
   });
+
+  it('returns a warning with the error code for any other unreadable directory and continues', t => {
+    writeManifest('package.json');
+    writeManifest('broken/package.json');
+    const broken = path.join(workspace, 'broken');
+    const readDirectory = fs.readdirSync;
+    t.mock.method(fs, 'readdirSync', (dir, options) => {
+      if (dir === broken) throw Object.assign(new Error('i/o error'), { code: 'EIO' });
+      return readDirectory(dir, options);
+    });
+    const { files, warnings } = locate();
+    assert.deepEqual(files, [path.join(workspace, 'package.json')]);
+    assert.deepEqual(warnings, [`Skipped (EIO): ${broken}`]);
+  });
 });

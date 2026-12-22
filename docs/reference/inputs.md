@@ -25,6 +25,16 @@ For each file the action prints `Checking "<path>" for pinned versions...`, then
 
 GitHub turns each line into an annotation on the file. A file without findings prints `✓ <path>`. [Rules](./rules.md) lists every reason and suggestion.
 
+Line breaks and `%` inside a name, version or path are escaped (`%0A`, `%0D`, `%25`), so a manifest cannot add annotations of its own.
+
+A folder that cannot be read is skipped with a warning and does not change the exit code:
+
+```txt
+::warning::Skipped (permission denied): <path>
+```
+
+Any other cause is named by its error code, such as `Skipped (EIO)`.
+
 ## Exit codes
 
 | Code | When | Last line |
@@ -32,6 +42,6 @@ GitHub turns each line into an annotation on the file. A file without findings p
 | `0` | every dependency is pinned | `✓ All dependencies across <n> file(s) are pinned.` |
 | `0` | no `package.json` found | `::warning::No package.json files found.` |
 | `1` | at least one finding | `<n> unpinned version(s) found. …` |
-| `1` | a file is not valid JSON or does not exist | `<n> unreadable file(s) found. …` (after any unpinned count), with `::error file=<path>::Could not parse package.json: …` before it |
+| `1` | a file is not valid JSON, holds no JSON object (`null`, a list, a string) or does not exist | `<n> unreadable file(s) found. …` (after any unpinned count), with `::error file=<path>::Could not parse package.json: …` before it |
 | `1` | `root-path` does not exist | `::error::root-path does not exist: <path>` |
 | `1` | `root-path` is a file | `::error::root-path must be a directory, got: <path>` |
