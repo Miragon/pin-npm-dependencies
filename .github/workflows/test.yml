@@ -30,6 +30,7 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run lint:deadcode
+      - run: npm run lint:boundaries
 
   integration-root-path-passes:
     name: '[root-path] passes on all-pinned'
