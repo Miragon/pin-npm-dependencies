@@ -1,10 +1,9 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { InputError } = require('./input-error.js');
 
 const SKIPPED_DIRECTORIES = new Set(['node_modules', '.git', 'dist', 'build']);
-
-class InputError extends Error {}
 
 class ManifestLocator {
   #workspace;
@@ -64,4 +63,4 @@ class ManifestLocator {
   }
 }
 
-module.exports = { ManifestLocator, InputError };
+module.exports = { ManifestLocator };

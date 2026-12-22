@@ -3,7 +3,14 @@
   "version": "1.2.3",
   "description": "GitHub Action to enforce pinned npm dependency versions",
   "scripts": {
-    "test": "node --test \"src/**/*.test.js\""
+    "test": "node --test \"src/**/*.test.js\" \"guardrails/*.test.js\"",
+    "lint": "oxlint src guardrails",
+    "lint:deadcode": "knip",
+    "verify": "npm run lint && npm run lint:deadcode && npm test"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "devDependencies": {
+    "knip": "6.56.0",
+    "oxlint": "1.97.0"
+  }
 }

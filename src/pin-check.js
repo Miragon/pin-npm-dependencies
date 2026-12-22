@@ -1,7 +1,8 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
-const { ManifestLocator, InputError } = require('./manifest-locator.js');
+const { InputError } = require('./input-error.js');
+const { ManifestLocator } = require('./manifest-locator.js');
 const { PinPolicy } = require('./pin-policy.js');
 const { PinReport } = require('./pin-report.js');
 

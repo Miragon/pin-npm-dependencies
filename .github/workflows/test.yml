@@ -16,7 +16,20 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
+      - run: npm ci
       - run: npm test
+
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run lint:deadcode
 
   integration-root-path-passes:
     name: '[root-path] passes on all-pinned'
@@ -114,6 +127,7 @@ jobs:
     if: always()
     needs:
       - unit-tests
+      - lint
       - integration-root-path-passes
       - integration-root-path-excludes-node-modules
       - integration-monorepo-passes
