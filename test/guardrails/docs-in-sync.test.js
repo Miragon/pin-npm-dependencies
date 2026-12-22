@@ -3,11 +3,11 @@ const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { ActionInputs } = require('../src/action-inputs.js');
-const { PinPolicy } = require('../src/pin-policy.js');
+const { ActionInputs } = require('../../src/action-inputs.js');
+const { PinPolicy } = require('../../src/pin-policy.js');
 
 function read(relativePath) {
-  return fs.readFileSync(path.join(__dirname, '..', relativePath), 'utf8');
+  return fs.readFileSync(path.join(__dirname, '..', '..', relativePath), 'utf8');
 }
 
 function tableRowsBelow(markdown, heading) {

@@ -4,8 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { InputError } = require('./input-error.js');
-const { ManifestLocator } = require('./manifest-locator.js');
+const { InputError } = require('../src/input-error.js');
+const { ManifestLocator } = require('../src/manifest-locator.js');
 
 const canRestrictPermissions = process.platform !== 'win32' && process.getuid?.() !== 0;
 
