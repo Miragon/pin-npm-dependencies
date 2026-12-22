@@ -13,22 +13,34 @@ class PinReport {
     return report;
   }
 
+  static #escapeMessage(text) {
+    return text.replaceAll('%', '%25').replaceAll('\r', '%0D').replaceAll('\n', '%0A');
+  }
+
+  static #escapeProperty(text) {
+    return PinReport.#escapeMessage(text).replaceAll(':', '%3A').replaceAll(',', '%2C');
+  }
+
+  static #onOneLine(text) {
+    return text.replace(/[\r\n]/g, ' ');
+  }
+
   addWarning(message) {
-    this.#lines.push(`::warning::${message}`);
+    this.#lines.push(`::warning::${PinReport.#escapeMessage(message)}`);
   }
 
   addFile(relativePath, violations) {
     this.#startFile(relativePath);
     for (const { name, version, reason, suggestion } of violations) {
-      this.#lines.push(`::error file=${relativePath}::${name}: "${version}" — ${reason}; ${suggestion}`);
+      this.#addFileError(relativePath, `${name}: "${version}" — ${reason}; ${suggestion}`);
     }
     this.#unpinnedCount += violations.length;
-    if (!violations.length) this.#lines.push(`  ✓ ${relativePath}`);
+    if (!violations.length) this.#lines.push(`  ✓ ${PinReport.#onOneLine(relativePath)}`);
   }
 
   addUnreadableFile(relativePath, message) {
     this.#startFile(relativePath);
-    this.#lines.push(`::error file=${relativePath}::Could not parse package.json: ${message}`);
+    this.#addFileError(relativePath, `Could not parse package.json: ${message}`);
     this.#unreadableCount++;
   }
 
@@ -37,14 +49,18 @@ class PinReport {
   }
 
   toLines() {
-    if (this.#inputError) return [`::error::${this.#inputError}`];
+    if (this.#inputError) return [`::error::${PinReport.#escapeMessage(this.#inputError)}`];
     if (this.#fileCount === 0) return [...this.#lines, '::warning::No package.json files found.'];
     return [...this.#lines, this.#summary()];
   }
 
   #startFile(relativePath) {
     this.#fileCount++;
-    this.#lines.push(`Checking "${relativePath}" for pinned versions...`);
+    this.#lines.push(`Checking "${PinReport.#onOneLine(relativePath)}" for pinned versions...`);
+  }
+
+  #addFileError(relativePath, message) {
+    this.#lines.push(`::error file=${PinReport.#escapeProperty(relativePath)}::${PinReport.#escapeMessage(message)}`);
   }
 
   #hasFailures() {

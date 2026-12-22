@@ -21,7 +21,7 @@ The job `CI gate` succeeds only when every other job in `test.yml` succeeded. Ad
 | [`src/action-inputs.js`](src/action-inputs.js) | Parses the `INPUT_*` environment variables |
 | [`src/manifest-locator.js`](src/manifest-locator.js) | Finds the `package.json` files to check |
 | [`src/pin-policy.js`](src/pin-policy.js) | The rules that flag or accept a version value |
-| [`src/pin-check.js`](src/pin-check.js), [`src/pin-report.js`](src/pin-report.js) | Checks each file and prints the annotations |
+| [`src/pin-check.js`](src/pin-check.js), [`src/pin-report.js`](src/pin-report.js) | Checks each file and prints the annotations, with every value escaped |
 | [`docs/`](docs) | The VitePress docs site |
 
 ## Preview the docs

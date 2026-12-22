@@ -57,7 +57,8 @@ class ManifestLocator {
     try {
       return fs.readdirSync(dir, { withFileTypes: true });
     } catch (error) {
-      if (error.code === 'EACCES') this.#warnings.push(`Skipped (permission denied): ${dir}`);
+      const cause = error.code === 'EACCES' ? 'permission denied' : error.code;
+      this.#warnings.push(`Skipped (${cause}): ${dir}`);
       return [];
     }
   }

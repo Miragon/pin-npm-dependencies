@@ -32,11 +32,18 @@ class PinCheck {
     const relativePath = path.relative(this.#inputs.workspace, file);
     let manifest;
     try {
-      manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
+      manifest = this.#readManifest(file);
     } catch (error) {
       return report.addUnreadableFile(relativePath, error.message);
     }
     report.addFile(relativePath, this.#policy.violationsIn(manifest));
+  }
+
+  #readManifest(file) {
+    const manifest = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const isObject = typeof manifest === 'object' && manifest !== null && !Array.isArray(manifest);
+    if (!isObject) throw new TypeError('expected a JSON object');
+    return manifest;
   }
 }
 
