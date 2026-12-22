@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.4](https://github.com/Miragon/pin-npm-dependencies/compare/v1.2.3...v1.2.4) (2026-12-22)
+
+
+### Bug Fixes
+
+* report malformed manifests and escape annotations ([#48](https://github.com/Miragon/pin-npm-dependencies/issues/48)) ([cf5d9cd](https://github.com/Miragon/pin-npm-dependencies/commit/cf5d9cd62347ed335996bf7f2267a4992f2133a4))
+
 ## [1.2.3](https://github.com/Miragon/pin-npm-dependencies/compare/v1.2.2...v1.2.3) (2026-12-11)
 
 
