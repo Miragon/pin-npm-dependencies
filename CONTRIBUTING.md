@@ -13,7 +13,7 @@ npm run verify
 
 | Command | What it checks |
 |---|---|
-| `npm test` | Unit tests in `src/` and the guardrail tests in `guardrails/` |
+| `npm test` | Unit tests in `test/` and the guardrail tests in `test/guardrails/` |
 | `npm run lint` | Code rules, with [Oxlint](https://oxc.rs) |
 | `npm run lint:deadcode` | Unused files, exports and dependencies, with [knip](https://knip.dev) |
 | `npm run lint:boundaries` | Which module may import which, with [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) |
@@ -32,7 +32,7 @@ A surviving mutant in the Stryker output shows a change that no unit test notice
 - **One class per module.** A file in `src/` holds its `require` constants, private constants and one class, and exports only that class. A stateless helper is a `#private` or `static` method of the class that needs it, not a function next to it or a `utils` file. Only `src/index.js` and tests are exempt.
 - **The environment stays at the edge.** Only `src/index.js` and `src/action-inputs.js` read `process`, and only `src/index.js` prints.
 
-[`guardrails/lint-rules-fire.test.js`](guardrails/lint-rules-fire.test.js) proves that the rules report. When you configure a new rule, add a fixture that breaks it.
+[`test/guardrails/lint-rules-fire.test.js`](test/guardrails/lint-rules-fire.test.js) proves that the rules report. When you configure a new rule, add a fixture that breaks it.
 
 New packages are dev dependencies only, pinned to an exact version and at least 7 days old. [`.npmrc`](.npmrc) enforces the last two.
 
@@ -44,11 +44,11 @@ New packages are dev dependencies only, pinned to an exact version and at least 
 - `input-error.js` imports no other module of `src/`, and `manifest-locator.js` imports only `input-error.js`.
 - There are no cycles, and production code imports no npm package and no test.
 
-[`guardrails/boundaries-fire.test.js`](guardrails/boundaries-fire.test.js) breaks each rule once. Add an import there when you add a rule.
+[`test/guardrails/boundaries-fire.test.js`](test/guardrails/boundaries-fire.test.js) breaks each rule once. Add an import there when you add a rule.
 
 ## Docs that follow the code
 
-[`guardrails/docs-in-sync.test.js`](guardrails/docs-in-sync.test.js) compares the docs with the code. When you change a rule or an input, update [`rules.md`](docs/reference/rules.md), or [`inputs.md`](docs/reference/inputs.md) and `action.yml`, in the same pull request.
+[`test/guardrails/docs-in-sync.test.js`](test/guardrails/docs-in-sync.test.js) compares the docs with the code. When you change a rule or an input, update [`rules.md`](docs/reference/rules.md), or [`inputs.md`](docs/reference/inputs.md) and `action.yml`, in the same pull request.
 
 ## Repository layout
 
@@ -61,7 +61,8 @@ New packages are dev dependencies only, pinned to an exact version and at least 
 | [`src/pin-policy.js`](src/pin-policy.js) | The rules that flag or accept a version value |
 | [`src/pin-check.js`](src/pin-check.js), [`src/pin-report.js`](src/pin-report.js) | Checks each file and prints the annotations, with every value escaped |
 | [`src/input-error.js`](src/input-error.js) | The error for an input the action cannot use |
-| [`guardrails/`](guardrails) | The Oxlint plugin, the tests that prove the rules report and the check that the docs match the code |
+| [`test/`](test) | The unit tests, named after the file they test: `test/pin-policy.test.js` tests `src/pin-policy.js` |
+| [`test/guardrails/`](test/guardrails) | The Oxlint plugin, the tests that prove the rules report and the check that the docs match the code |
 | [`docs/`](docs) | The VitePress docs site |
 
 ## Preview the docs

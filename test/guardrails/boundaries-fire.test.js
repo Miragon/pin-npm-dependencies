@@ -6,7 +6,7 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const PROJECT_ROOT = path.join(__dirname, '..');
+const PROJECT_ROOT = path.join(__dirname, '..', '..');
 const DEPENDENCY_CRUISER = path.join(PROJECT_ROOT, 'node_modules', 'dependency-cruiser', 'bin', 'dependency-cruiser.mjs');
 
 const VIOLATIONS = [
@@ -19,7 +19,7 @@ const VIOLATIONS = [
   { rule: 'locator-knows-only-the-input-error', file: 'manifest-locator.js', imports: './pin-policy.js' },
   { rule: 'no-npm-packages-in-production', file: 'pin-check.js', imports: 'oxlint' },
   { rule: 'no-npm-packages-in-production', file: 'pin-check.js', imports: 'not-installed' },
-  { rule: 'no-tests-in-production', file: 'pin-check.js', imports: './pin-policy.test.js' },
+  { rule: 'no-tests-in-production', file: 'pin-check.js', imports: '../test/pin-policy.test.js' },
 ];
 
 function cruise(directory) {
@@ -35,7 +35,7 @@ function cruise(directory) {
 async function rulesBrokenBy({ file, imports }) {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'boundaries-'));
   try {
-    for (const copied of ['src', 'package.json', '.dependency-cruiser.cjs']) {
+    for (const copied of ['src', 'test', 'package.json', '.dependency-cruiser.cjs']) {
       fs.cpSync(path.join(PROJECT_ROOT, copied), path.join(directory, copied), { recursive: true });
     }
     fs.symlinkSync(path.join(PROJECT_ROOT, 'node_modules'), path.join(directory, 'node_modules'), 'dir');
@@ -57,12 +57,12 @@ describe('module boundaries', () => {
   });
 
   it('have a planted import for every configured rule', () => {
-    const { forbidden } = require('../.dependency-cruiser.cjs');
+    const { forbidden } = require('../../.dependency-cruiser.cjs');
     const plantedRules = new Set(VIOLATIONS.map(({ rule }) => rule));
     assert.deepEqual(forbidden.map(({ name }) => name).filter(name => !plantedRules.has(name)), []);
   });
 
   it('leave package.json without runtime dependencies', () => {
-    assert.equal(require('../package.json').dependencies, undefined);
+    assert.equal(require('../../package.json').dependencies, undefined);
   });
 });

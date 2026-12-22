@@ -1,5 +1,5 @@
 const PURE_MODULES = '^src/(pin-policy|pin-report|action-inputs)[.]js$';
-const TESTS = '[.]test[.]js$';
+const TESTS = '^test/';
 
 module.exports = {
   forbidden: [
@@ -35,14 +35,14 @@ module.exports = {
       name: 'no-npm-packages-in-production',
       comment: 'The action runs from the repository without npm install, so production code uses only Node and src.',
       severity: 'error',
-      from: { path: '^src/', pathNot: TESTS },
+      from: { path: '^src/' },
       to: { dependencyTypesNot: ['core', 'local'] },
     },
     {
       name: 'no-tests-in-production',
       comment: 'Production code never imports a test.',
       severity: 'error',
-      from: { path: '^src/', pathNot: TESTS },
+      from: { path: '^src/' },
       to: { path: TESTS },
     },
   ],

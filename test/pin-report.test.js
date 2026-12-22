@@ -1,7 +1,7 @@
 'use strict';
 const { describe, it } = require('node:test');
 const assert = require('node:assert/strict');
-const { PinReport } = require('./pin-report.js');
+const { PinReport } = require('../src/pin-report.js');
 
 const VIOLATION = { name: 'foo', version: '^1.0.0', reason: 'caret/tilde range', suggestion: 'use exact version "1.0.0"' };
 

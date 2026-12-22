@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/knip/schema.json",
-  "entry": ["src/index.js", "guardrails/*.mjs"],
-  "project": ["src/**/*.js", "guardrails/**/*.{js,mjs}"],
-  "ignore": ["guardrails/fixtures/**"]
+  "entry": ["src/index.js", "test/guardrails/*.mjs"],
+  "project": ["src/**/*.js", "test/**/*.{js,mjs}"],
+  "ignore": ["test/guardrails/fixtures/**"]
 }

@@ -4,8 +4,8 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { ActionInputs } = require('./action-inputs.js');
-const { PinCheck } = require('./pin-check.js');
+const { ActionInputs } = require('../src/action-inputs.js');
+const { PinCheck } = require('../src/pin-check.js');
 
 function run(options) {
   const report = new PinCheck(new ActionInputs(options)).run();

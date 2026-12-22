@@ -6,10 +6,10 @@ const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 
-const PROJECT_ROOT = path.join(__dirname, '..');
+const PROJECT_ROOT = path.join(__dirname, '..', '..');
 const FIXTURES = path.join(__dirname, 'fixtures', 'lint');
 const OXLINT = path.join(PROJECT_ROOT, 'node_modules', 'oxlint', 'bin', 'oxlint');
-const PLUGIN = path.join('guardrails', 'oxlint-plugin-class-module.mjs');
+const PLUGIN = path.join('test', 'guardrails', 'oxlint-plugin-class-module.mjs');
 
 const ONE_CLASS_PER_MODULE = 'class-module(one-class-per-module)';
 
@@ -40,7 +40,7 @@ const EXPECTED_FINDING_BY_FIXTURE = {
   'helper.js': [ONE_CLASS_PER_MODULE, 'utility module'],
 };
 
-const ALLOWED_FIXTURES = ['allowed-module.js', 'index.js', 'action-inputs.js', 'helpers.test.js'];
+const ALLOWED_FIXTURES = ['allowed-module.js', 'index.js', 'action-inputs.js', 'helpers.js'];
 
 describe('lint rules fire on their fixtures', () => {
   let workDir;
@@ -59,7 +59,7 @@ describe('lint rules fire on their fixtures', () => {
     fs.cpSync(FIXTURES, workDir, { recursive: true });
     copyIntoWorkDir('.oxlintrc.json');
     copyIntoWorkDir(PLUGIN);
-    const run = spawnSync(process.execPath, [OXLINT, '--format', 'json', 'src'], { cwd: workDir, encoding: 'utf8' });
+    const run = spawnSync(process.execPath, [OXLINT, '--format', 'json', 'src', 'test'], { cwd: workDir, encoding: 'utf8' });
     diagnostics = JSON.parse(run.stdout).diagnostics;
   });
   after(() => fs.rmSync(workDir, { recursive: true, force: true }));
@@ -78,6 +78,6 @@ describe('lint rules fire on their fixtures', () => {
 
   it('covers every fixture', () => {
     const expected = [...Object.keys(EXPECTED_FINDING_BY_FIXTURE), ...ALLOWED_FIXTURES];
-    assert.deepEqual(fs.readdirSync(path.join(FIXTURES, 'src')).sort(), expected.sort());
+    assert.deepEqual(['src', 'test'].flatMap(folder => fs.readdirSync(path.join(FIXTURES, folder))).sort(), expected.sort());
   });
 });

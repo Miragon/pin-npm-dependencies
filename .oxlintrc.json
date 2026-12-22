@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "jsPlugins": ["./guardrails/oxlint-plugin-class-module.mjs"],
+  "jsPlugins": ["./test/guardrails/oxlint-plugin-class-module.mjs"],
   "categories": {
     "correctness": "error"
   },
@@ -8,7 +8,7 @@
     "node": true,
     "es2024": true
   },
-  "ignorePatterns": ["guardrails/fixtures/**"],
+  "ignorePatterns": ["test/guardrails/fixtures/**"],
   "rules": {
     "no-var": "error",
     "prefer-const": "error",
@@ -47,9 +47,8 @@
       }
     },
     {
-      "files": ["**/*.test.js"],
+      "files": ["test/**/*.js"],
       "rules": {
-        "class-module/one-class-per-module": "off",
         "no-restricted-globals": "off",
         "max-lines-per-function": "off",
         "max-lines": "off"
