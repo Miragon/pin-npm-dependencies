@@ -195,4 +195,61 @@ describe('PinPolicy', () => {
     const suggestions = violationsIn(pkg).map(v => v.suggestion);
     assert.ok(suggestions.every(s => s.startsWith('pin to a commit SHA')));
   });
+
+  // --- boundaries of the rules ---
+
+  const REASON_BY_VERSION = {
+    '  >=1.0.0': 'comparison range',
+    '<2.0.0': 'comparison range',
+    '  *': 'wildcard *',
+    ' latest ': 'floating "latest" tag',
+    'x': 'standalone x-range',
+    ' X': 'standalone x-range',
+    'git+http://example.com/repo.git': 'unpinned git source (no commit ref)',
+    'git+ssh://git@github.com/owner/repo.git': 'unpinned git source (no commit ref)',
+    'workspace:>=1.0.0': 'comparison range',
+    'workspace: latest': 'floating "latest" tag',
+    'patch:pkg@npm%3A>=1.0.0#~/.yarn/patches/pkg.patch': 'comparison range',
+    'patch:pkg@npm%3Alatest#~/.yarn/patches/pkg.patch': 'floating "latest" tag',
+    'patch:pkg@%E0^1.0.0#~/.yarn/patches/pkg.patch': 'caret/tilde range',
+    'file:patch:pkg@1.0.0#~/x': 'caret/tilde range',
+    'patch:pkg@workspace%3Alatest#~/.yarn/patches/pkg.patch': 'floating "latest" tag',
+  };
+
+  for (const [version, reason] of Object.entries(REASON_BY_VERSION)) {
+    it(`flags "${version}" as ${reason}`, () => {
+      assert.deepEqual(violationReasons({ dependencies: { foo: version } }), [{ name: 'foo', version, reason }]);
+    });
+  }
+
+  const ACCEPTED_VERSIONS = [
+    'latest-stable',
+    'not-latest',
+    'file:../lib>1',
+    'file:libs/*',
+    '*foo',
+    'npm:github:foo@1.0.0',
+    'workspace: * ',
+  ];
+
+  for (const version of ACCEPTED_VERSIONS) {
+    it(`accepts "${version}"`, () => {
+      assert.deepEqual(violationsIn({ dependencies: { foo: version } }), []);
+    });
+  }
+
+  const SUGGESTED_VERSION_BY_RANGE = {
+    '^1.2.3 ': '1.2.3',
+    '1.0.0 || >=2.0.0': '1.0.0',
+    '^1.0.0  || ^2.0.0': '1.0.0',
+    '^1.0.0||^2.0.0': '1.0.0',
+    '>=1.0.0 <2.0.0': '1.0.0 <2.0.0',
+    'npm:foo@^1.0.0 || 2.0.0': 'npm:foo@^1.0.0',
+  };
+
+  for (const [range, exactVersion] of Object.entries(SUGGESTED_VERSION_BY_RANGE)) {
+    it(`suggests "${exactVersion}" for "${range}"`, () => {
+      assert.equal(violationsIn({ dependencies: { foo: range } })[0].suggestion, `use exact version "${exactVersion}"`);
+    });
+  }
 });

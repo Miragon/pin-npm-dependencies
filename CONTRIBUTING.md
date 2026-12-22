@@ -9,7 +9,7 @@ npm ci
 npm run verify
 ```
 
-`verify` runs every check below. Run a single one while you work:
+`verify` runs every check below except the mutation tests. Run a single one while you work:
 
 | Command | What it checks |
 |---|---|
@@ -17,10 +17,13 @@ npm run verify
 | `npm run lint` | Code rules, with [Oxlint](https://oxc.rs) |
 | `npm run lint:deadcode` | Unused files, exports and dependencies, with [knip](https://knip.dev) |
 | `npm run lint:boundaries` | Which module may import which, with [dependency-cruiser](https://github.com/sverweij/dependency-cruiser) |
+| `npm run test:mutation` | Whether the unit tests notice a change to the code, with [Stryker](https://stryker-mutator.io). Fails below a score of 80 |
 
 [`test.yml`](.github/workflows/test.yml) runs the unit tests and integration jobs that use the action itself (`uses: ./`) on every push and pull request.
 
 The job `CI gate` succeeds only when every other job in `test.yml` succeeded. Add each new job to its `needs`.
+
+A surviving mutant in the Stryker output shows a change that no unit test notices. Add a test for it, unless the mutant behaves the same as the original code.
 
 ## Code rules
 

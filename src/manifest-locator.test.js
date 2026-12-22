@@ -89,4 +89,18 @@ describe('ManifestLocator', () => {
     assert.deepEqual(files, [path.join(workspace, 'package.json')]);
     assert.deepEqual(warnings, [`Skipped (EIO): ${broken}`]);
   });
+
+  for (const skipped of ['.git', 'dist', 'build']) {
+    it(`skips ${skipped} at any depth`, () => {
+      writeManifest(`${skipped}/package.json`);
+      writeManifest(`packages/a/${skipped}/package.json`);
+      assert.deepEqual(locate().files, []);
+    });
+  }
+
+  it('ignores files with another name', () => {
+    writeManifest('package-lock.json');
+    writeManifest('app/tsconfig.json');
+    assert.deepEqual(locate().files, []);
+  });
 });
