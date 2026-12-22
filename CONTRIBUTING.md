@@ -8,7 +8,9 @@ The action runs on Node 24 and has no dependencies.
 npm test
 ```
 
-[`test.yml`](.github/workflows/test.yml) runs the unit tests and integration jobs that use the action itself (`uses: ./`) on every push and pull request.
+[`test.yml`](.github/workflows/test.yml) runs the unit tests and integration jobs that use the action itself (`uses: ./`) on every push and pull request. `npm test` picks up every `src/**/*.test.js`.
+
+The job `CI gate` succeeds only when every other job in `test.yml` succeeded. Add each new job to its `needs`.
 
 ## Repository layout
 

@@ -102,3 +102,32 @@ jobs:
           files: /tmp/proj/package.json
       - run: '[ "${{ steps.check.outcome }}" = "failure" ] || (echo "Expected failure, got ${{ steps.check.outcome }}" && exit 1)'
 
+  self-check:
+    name: '[self-check] passes on this repository'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./
+
+  ci-gate:
+    name: CI gate
+    if: always()
+    needs:
+      - unit-tests
+      - integration-root-path-passes
+      - integration-root-path-excludes-node-modules
+      - integration-monorepo-passes
+      - integration-monorepo-fails
+      - integration-files-passes
+      - integration-files-fails
+      - self-check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail unless every needed job succeeded
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          for result in $RESULTS; do
+            [ "$result" = success ] || exit 1
+          done
