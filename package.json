@@ -7,10 +7,12 @@
     "lint": "oxlint src guardrails",
     "lint:deadcode": "knip",
     "verify": "npm run lint && npm run lint:deadcode && npm run lint:boundaries && npm test",
-    "lint:boundaries": "depcruise --config .dependency-cruiser.cjs src"
+    "lint:boundaries": "depcruise --config .dependency-cruiser.cjs src",
+    "test:mutation": "stryker run"
   },
   "license": "MIT",
   "devDependencies": {
+    "@stryker-mutator/core": "10.1.1",
     "dependency-cruiser": "18.9.1",
     "knip": "6.56.0",
     "oxlint": "1.97.0"

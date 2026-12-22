@@ -39,4 +39,27 @@ describe('PinReport', () => {
       '  ✓ a  ::error::b/package.json',
     ]);
   });
+
+  it('prints a ✓ only for a file without findings', () => {
+    const report = new PinReport();
+    report.addFile('a/package.json', []);
+    report.addFile('b/package.json', [VIOLATION]);
+    assert.deepEqual(report.toLines(), [
+      'Checking "a/package.json" for pinned versions...',
+      '  ✓ a/package.json',
+      'Checking "b/package.json" for pinned versions...',
+      '::error file=b/package.json::foo: "^1.0.0" — caret/tilde range; use exact version "1.0.0"',
+      '\n1 unpinned version(s) found. Use exact versions (e.g. "1.2.3" not "^1.2.3").',
+    ]);
+  });
+
+  it('names only unreadable files when every version is pinned', () => {
+    const report = new PinReport();
+    report.addUnreadableFile('package.json', 'broken');
+    assert.deepEqual(report.toLines(), [
+      'Checking "package.json" for pinned versions...',
+      '::error file=package.json::Could not parse package.json: broken',
+      '\n1 unreadable file(s) found. Use exact versions (e.g. "1.2.3" not "^1.2.3").',
+    ]);
+  });
 });

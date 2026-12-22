@@ -99,4 +99,23 @@ describe('PinCheck', () => {
     assert.equal(run({ workspace, checkOptional: false }).exitCode, 0);
     assert.equal(run({ workspace, checkPeer: true, checkOptional: false }).exitCode, 1);
   });
+
+  it('prints the warnings of the scan', t => {
+    writePkg('package.json', {});
+    writePkg('broken/package.json', {});
+    const broken = path.join(workspace, 'broken');
+    const readDirectory = fs.readdirSync;
+    t.mock.method(fs, 'readdirSync', (dir, options) => {
+      if (dir === broken) throw Object.assign(new Error('i/o error'), { code: 'EIO' });
+      return readDirectory(dir, options);
+    });
+    const { lines, exitCode } = run({ workspace });
+    assert.equal(lines[0], `::warning::Skipped (EIO): ${broken}`);
+    assert.equal(exitCode, 0);
+  });
+
+  it('does not report an unexpected error as an input error', t => {
+    t.mock.method(path, 'resolve', () => { throw new RangeError('unexpected'); });
+    assert.throws(() => run({ workspace }), RangeError);
+  });
 });

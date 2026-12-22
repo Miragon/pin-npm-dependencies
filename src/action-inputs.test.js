@@ -19,4 +19,8 @@ describe('ActionInputs', () => {
     });
     assert.deepEqual({ ...inputs }, { files: 'a/package.json', rootPath: 'app', checkPeer: true, checkOptional: false, workspace: '/ws' });
   });
+
+  it('has the same defaults when it is created directly', () => {
+    assert.deepEqual(new ActionInputs({ workspace: '/ws' }), ActionInputs.fromEnv({ GITHUB_WORKSPACE: '/ws' }));
+  });
 });
