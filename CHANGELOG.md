@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.5](https://github.com/Miragon/pin-npm-dependencies/compare/v1.2.4...v1.2.5) (2026-12-23)
+
+
+### Bug Fixes
+
+* **deps:** bump vite override to 6.4.6 (GHSA-p4f5-76q4-ffq7) ([#57](https://github.com/Miragon/pin-npm-dependencies/issues/57)) ([8c99400](https://github.com/Miragon/pin-npm-dependencies/commit/8c994008ac3ec61d61104e2d574308a86e7787ee))
+
 ## [1.2.4](https://github.com/Miragon/pin-npm-dependencies/compare/v1.2.3...v1.2.4) (2026-12-22)
 
 
